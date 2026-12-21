@@ -1,0 +1,14 @@
+.key
+.key_*
+*.key
+.env
+usage.json
+prices.json
+sessions/
+roles/
+__pycache__/
+*.tmp
+*.egg-info/
+build/
+dist/
+.venv/

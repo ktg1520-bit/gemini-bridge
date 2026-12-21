@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-bridge"
+version = "0.2.0"
+description = "Ask the Gemini API from the shell: a zero-dependency second opinion for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["gemini", "cli", "ai-agents", "claude-code", "code-review", "llm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/ktg1520-bit/gemini-bridge"
+
+[project.scripts]
+gemini-bridge = "ask_gemini:main"
+
+[tool.setuptools]
+py-modules = ["ask_gemini"]
