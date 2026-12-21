@@ -11,7 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Python 3.9 has no hosted build on Ubuntu 26.04.
+        os: [ubuntu-24.04, windows-latest]
         python: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v4

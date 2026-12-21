@@ -525,4 +525,10 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Pipes use the legacy Windows code page by default. Preserve interactive
+    # console settings and a caller's explicit PYTHONIOENCODING override.
+    if os.name == "nt" and not os.environ.get("PYTHONIOENCODING"):
+        for stream in (sys.stdin, sys.stdout, sys.stderr):
+            if stream is not None and not stream.isatty():
+                stream.reconfigure(encoding="utf-8", errors=stream.errors)
     main()

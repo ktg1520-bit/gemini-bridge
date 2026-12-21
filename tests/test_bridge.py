@@ -99,6 +99,18 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(FakeGemini.requests[0]["body"]["contents"][0]["parts"][0]["text"], "from a pipe")
 
+    def test_utf8_pipe_and_session_history(self):
+        text = "안녕하세요 · Gemini"
+        env = {"PYTHONIOENCODING": ""}
+        if os.name == "nt":
+            env["PYTHONUTF8"] = "0"
+        r = self.run_cli("-s", "utf8", "-", stdin=text, **env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(FakeGemini.requests[0]["body"]["contents"][0]["parts"][0]["text"], text)
+        shown = self.run_cli("--show", "utf8", **env)
+        self.assertEqual(shown.returncode, 0, shown.stderr)
+        self.assertIn(text, shown.stdout)
+
     def test_session_continues_and_keeps_role(self):
         self.run_cli("-s", "talk", "--role", "reviewer", "first")
         r = self.run_cli("-s", "talk", "second")

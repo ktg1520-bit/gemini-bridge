@@ -2,6 +2,7 @@
 
 ## 0.2.0 (2026-12-21)
 
+- Use UTF-8 for redirected input, output and errors on Windows while respecting explicit encoding settings.
 - Attach images, PDFs, audio and video with `-f` (sent as inline data, not stored in the history).
 - Retry temporary failures (429, 5xx, network) with backoff. `--retries` sets the count.
 - Messages and built-in roles in English or Korean (`GEMINI_BRIDGE_LANG`, default from locale).
